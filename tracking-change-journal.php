@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tracking Change Journal
  * Description: Keeps a journal of the tracking tags and consent mode defaults in your public pages and records what changed after plugin, theme and core updates.
- * Version: 0.3.1
+ * Version: 0.3.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: LW IT Solutions
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 define( 'TRCJ_FILE', __FILE__ );
-define( 'TRCJ_VERSION', '0.3.1' );
+define( 'TRCJ_VERSION', '0.3.2' );
 require_once __DIR__ . '/includes/class-trcj-detector.php';
 require_once __DIR__ . '/includes/class-trcj-journal.php';
 
@@ -407,7 +407,7 @@ function trcj_admin_page() {
 				<span id="trcj-pages-count" class="trcj-counter" aria-live="polite"></span>
 			</p>
 			<p>
-				<label>
+				<label class="trcj-check">
 					<input type="checkbox" name="trcj_email" value="1" <?php checked( $settings['email'] ); ?>>
 					<?php
 					/* translators: %s: email address. */

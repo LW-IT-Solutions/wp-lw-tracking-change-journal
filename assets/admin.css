@@ -249,3 +249,11 @@ mark.trcj-hit { padding: 0 1px; border-radius: 2px; background: #fcf0a8; color: 
 	.trcj-running-bar span { left: 0; width: 100%; opacity: .5; }
 	.trcj-cell-mark { transition: none; }
 }
+
+/* 0.3.2: checkbox labels wrap with a hanging indent. */
+.trcj-check { display: flex; align-items: flex-start; gap: 8px; max-width: 90ch; }
+/* More specific than core ".wp-admin p label input[type=checkbox]", which pulls the box up by 4px. */
+.trcj-settings .trcj-check input[type="checkbox"] { flex: none; margin: 2px 0 0; }
+@media screen and (max-width: 782px) {
+	.trcj-settings .trcj-check input[type="checkbox"] { margin-top: -3px; }
+}
