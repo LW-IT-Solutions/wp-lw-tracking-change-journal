@@ -609,15 +609,15 @@ class TRCJ_Journal {
 	public static function reason_label( $reason ) {
 		switch ( $reason ) {
 			case 'manual':
-				return __( 'Manual check', 'tracking-change-journal' );
+				return __( 'Manual check', 'lw-tracking-change-journal' );
 			case 'change':
-				return __( 'Check after a plugin, theme or core change', 'tracking-change-journal' );
+				return __( 'Check after a plugin, theme or core change', 'lw-tracking-change-journal' );
 			case 'activation':
-				return __( 'First check after activation', 'tracking-change-journal' );
+				return __( 'First check after activation', 'lw-tracking-change-journal' );
 			case 'settings':
-				return __( 'Check after the page list changed', 'tracking-change-journal' );
+				return __( 'Check after the page list changed', 'lw-tracking-change-journal' );
 			default:
-				return __( 'Daily check', 'tracking-change-journal' );
+				return __( 'Daily check', 'lw-tracking-change-journal' );
 		}
 	}
 
@@ -630,35 +630,35 @@ class TRCJ_Journal {
 	public static function describe_component( $c ) {
 		$name = 'theme' === $c['t'] ? sprintf(
 			/* translators: %s: theme name. */
-			__( 'Theme %s', 'tracking-change-journal' ),
+			__( 'Theme %s', 'lw-tracking-change-journal' ),
 			$c['n']
 		) : $c['n'];
 		switch ( $c['k'] ) {
 			case 'updated':
 				/* translators: 1: plugin, theme or WordPress, 2: old version, 3: new version. */
-				return sprintf( __( '%1$s updated from %2$s to %3$s', 'tracking-change-journal' ), $name, $c['from'], $c['to'] );
+				return sprintf( __( '%1$s updated from %2$s to %3$s', 'lw-tracking-change-journal' ), $name, $c['from'], $c['to'] );
 			case 'installed':
 				if ( '' === $c['to'] ) {
 					/* translators: %s: plugin name. */
-					return sprintf( __( '%s installed', 'tracking-change-journal' ), $name );
+					return sprintf( __( '%s installed', 'lw-tracking-change-journal' ), $name );
 				}
 				/* translators: 1: plugin name, 2: version. */
-				return sprintf( __( '%1$s %2$s installed', 'tracking-change-journal' ), $name, $c['to'] );
+				return sprintf( __( '%1$s %2$s installed', 'lw-tracking-change-journal' ), $name, $c['to'] );
 			case 'deleted':
 				/* translators: %s: plugin name. */
-				return sprintf( __( '%s deleted', 'tracking-change-journal' ), $name );
+				return sprintf( __( '%s deleted', 'lw-tracking-change-journal' ), $name );
 			case 'activated':
 				/* translators: %s: plugin name. */
-				return sprintf( __( '%s activated', 'tracking-change-journal' ), $name );
+				return sprintf( __( '%s activated', 'lw-tracking-change-journal' ), $name );
 			case 'deactivated':
 				/* translators: %s: plugin name. */
-				return sprintf( __( '%s deactivated', 'tracking-change-journal' ), $name );
+				return sprintf( __( '%s deactivated', 'lw-tracking-change-journal' ), $name );
 			case 'theme_on':
 				/* translators: %s: theme name. */
-				return sprintf( __( '%s is now in use', 'tracking-change-journal' ), $name );
+				return sprintf( __( '%s is now in use', 'lw-tracking-change-journal' ), $name );
 			default:
 				/* translators: %s: theme name. */
-				return sprintf( __( '%s is no longer in use', 'tracking-change-journal' ), $name );
+				return sprintf( __( '%s is no longer in use', 'lw-tracking-change-journal' ), $name );
 		}
 	}
 
@@ -672,60 +672,60 @@ class TRCJ_Journal {
 		$tag = isset( $c['l'] ) ? $c['l'] . ' ' . $c['i'] : '';
 		switch ( $c['k'] ) {
 			case 'first':
-				return __( 'First check of this page.', 'tracking-change-journal' );
+				return __( 'First check of this page.', 'lw-tracking-change-journal' );
 			case 'skipped':
-				return __( 'Not checked this time: the check reached its time limit. The previous result is kept.', 'tracking-change-journal' );
+				return __( 'Not checked this time: the check reached its time limit. The previous result is kept.', 'lw-tracking-change-journal' );
 			case 'status':
 				/* translators: 1: new HTTP status, 2: previous HTTP status. */
-				return sprintf( __( 'The page now answers with HTTP status %1$d (before: %2$d).', 'tracking-change-journal' ), $c['to'], $c['from'] );
+				return sprintf( __( 'The page now answers with HTTP status %1$d (before: %2$d).', 'lw-tracking-change-journal' ), $c['to'], $c['from'] );
 			case 'error':
 				/* translators: %s: error message. */
-				return sprintf( __( 'The page could not be loaded: %s', 'tracking-change-journal' ), $c['to'] );
+				return sprintf( __( 'The page could not be loaded: %s', 'lw-tracking-change-journal' ), $c['to'] );
 			case 'added':
 				if ( ! empty( $c['held'] ) ) {
 					/* translators: %s: tag name and ID. */
-					return sprintf( __( '%s added. It waits for consent or a loader script.', 'tracking-change-journal' ), $tag );
+					return sprintf( __( '%s added. It waits for consent or a loader script.', 'lw-tracking-change-journal' ), $tag );
 				}
 				if ( ! empty( $c['dup'] ) ) {
 					/* translators: %s: tag name and ID. */
-					return sprintf( __( '%s added. It is loaded or configured more than once.', 'tracking-change-journal' ), $tag );
+					return sprintf( __( '%s added. It is loaded or configured more than once.', 'lw-tracking-change-journal' ), $tag );
 				}
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s added.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s added.', 'lw-tracking-change-journal' ), $tag );
 			case 'removed':
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s removed.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s removed.', 'lw-tracking-change-journal' ), $tag );
 			case 'held':
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s now waits for consent or a loader script.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s now waits for consent or a loader script.', 'lw-tracking-change-journal' ), $tag );
 			case 'released':
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s now loads directly, without waiting for consent.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s now loads directly, without waiting for consent.', 'lw-tracking-change-journal' ), $tag );
 			case 'duplicate':
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s is now loaded or configured more than once.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s is now loaded or configured more than once.', 'lw-tracking-change-journal' ), $tag );
 			case 'single':
 				/* translators: %s: tag name and ID. */
-				return sprintf( __( '%s is no longer loaded more than once.', 'tracking-change-journal' ), $tag );
+				return sprintf( __( '%s is no longer loaded more than once.', 'lw-tracking-change-journal' ), $tag );
 			case 'host':
 				/* translators: 1: tag name and ID, 2: new host, 3: previous host. */
-				return sprintf( __( '%1$s now loads from %2$s (before: %3$s).', 'tracking-change-journal' ), $tag, $c['to'], $c['from'] );
+				return sprintf( __( '%1$s now loads from %2$s (before: %3$s).', 'lw-tracking-change-journal' ), $tag, $c['to'], $c['from'] );
 			default:
 				if ( '' === $c['from'] ) {
 					/* translators: %s: consent mode defaults. */
-					return sprintf( __( 'Consent mode defaults added: %s', 'tracking-change-journal' ), self::consent_text( $c['to'] ) );
+					return sprintf( __( 'Consent mode defaults added: %s', 'lw-tracking-change-journal' ), self::consent_text( $c['to'] ) );
 				}
 				if ( '' === $c['to'] ) {
 					/* translators: %s: previous consent mode defaults. */
-					return sprintf( __( 'Consent mode defaults removed (before: %s).', 'tracking-change-journal' ), self::consent_text( $c['from'] ) );
+					return sprintf( __( 'Consent mode defaults removed (before: %s).', 'lw-tracking-change-journal' ), self::consent_text( $c['from'] ) );
 				}
 				$diff = self::consent_diff( $c['from'], $c['to'] );
 				if ( '' !== $diff ) {
 					/* translators: %s: changed values, for example "wait_for_update 500 → 2000". */
-					return sprintf( __( 'Consent mode defaults changed: %s.', 'tracking-change-journal' ), $diff );
+					return sprintf( __( 'Consent mode defaults changed: %s.', 'lw-tracking-change-journal' ), $diff );
 				}
 				/* translators: 1: new consent mode defaults, 2: previous consent mode defaults. */
-				return sprintf( __( 'Consent mode defaults changed to %1$s (before: %2$s).', 'tracking-change-journal' ), self::consent_text( $c['to'] ), self::consent_text( $c['from'] ) );
+				return sprintf( __( 'Consent mode defaults changed to %1$s (before: %2$s).', 'lw-tracking-change-journal' ), self::consent_text( $c['to'] ), self::consent_text( $c['from'] ) );
 		}
 	}
 
@@ -770,7 +770,7 @@ class TRCJ_Journal {
 	 * @return string
 	 */
 	public static function consent_text( $text ) {
-		return str_replace( '?', __( 'set from a variable, values not readable', 'tracking-change-journal' ), $text );
+		return str_replace( '?', __( 'set from a variable, values not readable', 'lw-tracking-change-journal' ), $text );
 	}
 
 	/**
@@ -792,10 +792,10 @@ class TRCJ_Journal {
 		}
 		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		/* translators: %s: site name. */
-		$subject = sprintf( __( '[%s] Tracking Change Journal: changes found', 'tracking-change-journal' ), $site );
-		$body    = __( 'Tracking Change Journal found changes on the checked pages of your site: in tracking tags, consent defaults or the answer of a page.', 'tracking-change-journal' ) . "\n\n"
+		$subject = sprintf( __( '[%s] LW Tracking Change Journal: changes found', 'lw-tracking-change-journal' ), $site );
+		$body    = __( 'LW Tracking Change Journal found changes on the checked pages of your site: in tracking tags, consent defaults or the answer of a page.', 'lw-tracking-change-journal' ) . "\n\n"
 			. self::reason_label( $entry['reason'] ) . "\n" . implode( "\n", $lines ) . "\n\n"
-			. admin_url( 'tools.php?page=tracking-change-journal' ) . "\n";
+			. admin_url( 'tools.php?page=lw-tracking-change-journal' ) . "\n";
 		wp_mail( get_option( 'admin_email' ), $subject, $body );
 	}
 }

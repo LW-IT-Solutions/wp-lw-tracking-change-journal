@@ -1,24 +1,25 @@
-=== Tracking Change Journal ===
+=== LW Tracking Change Journal ===
 Contributors: lwitsolutions
 Tags: google tag manager, analytics, consent mode, tracking, monitoring
 Requires at least: 6.5
-Tested up to: 7.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A journal of the tracking tags and consent mode defaults in your public pages, checked after every plugin, theme and core update.
+A journal of the tracking tags and consent mode defaults in your public pages, checked after plugin, theme and core updates.
 
 == Description ==
 
 Tracking rarely breaks on purpose. A plugin update brings its own Google tag, a theme switch drops the Tag Manager
-snippet, a consent tool update changes the consent mode defaults, and the first sign is a dip in the reports a week
+snippet, a consent tool update changes the consent mode defaults, and often the first sign is a dip in the reports days
 later.
 
-Tracking Change Journal checks the pages you choose one minute after every plugin, theme or WordPress update, after a
-plugin is activated, deactivated or deleted, after a theme switch, and once a day. It compares the result with the
-previous check and writes a journal under Tools > Tracking Journal:
+LW Tracking Change Journal schedules a check of the pages you choose through WP-Cron one minute after every plugin,
+theme or WordPress update, after a plugin is activated, deactivated or deleted, after a theme switch, and once a day.
+WP-Cron runs with the next page view, so on sites with little traffic a check can start later. Each check compares the
+result with the previous check and writes a journal under Tools > Tracking Journal:
 
 * **Tags:** Google Tag Manager containers, Google Analytics 4, Google Ads, Google tag and Universal Analytics IDs, Meta Pixel, Microsoft Clarity, Microsoft Advertising UET, Hotjar, LinkedIn Insight Tag, TikTok Pixel, Pinterest Tag, Matomo, Plausible, Fathom and Umami, including the pixel and measurement IDs that PixelYourSite passes to its script.
 * **How each tag is included:** loaded, configured or preloaded directly, as a noscript fallback, or held back until consent or a loader script (as consent tools and script delay features do), and from which host the loader comes.
@@ -26,7 +27,7 @@ previous check and writes a journal under Tools > Tracking Journal:
 * **Google consent mode defaults** set in the page.
 * **Context:** each entry lists the plugins, themes and WordPress versions that changed since the previous check, so a removed tag sits next to the update that removed it.
 
-Checks after a change are always written to the journal, also when nothing changed, as a record that the update left
+Checks after a change are written to the journal also when nothing changed, as a record that the update left
 tracking intact. Daily checks are written only when something changed. The journal can be exported as CSV. An
 optional email tells the site administrator when a check finds a change on a checked page: in tracking tags or
 consent defaults, or a page that stops loading or answers with another HTTP status.
@@ -37,7 +38,7 @@ The plugin loads pages of this site only, without cookies, the way a first-time 
 redirects only within this site. It stores tag names, IDs, loader host names, consent defaults, HTTP status codes and
 the versions of plugins, themes and WordPress.
 It stores no page content and no visitor data, sets no cookies and contacts no external service. Uninstalling removes
-all stored data.
+all stored data, on multisite on every site.
 
 = Limits =
 
@@ -45,20 +46,41 @@ all stored data.
 * Pages behind a login, and content that differs per visitor, are checked as a visitor without cookies sees them.
 * A page that redirects to another host is not loaded from there; the journal records the redirect status (for example 301) instead.
 * Up to ten pages per site and 200 journal entries.
-* Each page is read up to 3 MB. A check that takes longer than a minute keeps the previous result for the remaining pages and says so in the journal. If the site cannot load its own home page (some hosts block such loopback requests), the journal shows the error.
+* Each page is read up to 3 MB. When a check takes longer than a minute, the remaining pages that were checked before keep their previous result, and the journal says so. If the site cannot load its own home page (some hosts block such loopback requests), the journal shows the error.
 
 == Installation ==
 
-1. Upload the tracking-change-journal folder to wp-content/plugins, or install the ZIP, and activate it.
-2. Open Tools > Tracking Journal. The first check runs a few seconds after activation; "Check now" runs one at once.
+1. Upload the lw-tracking-change-journal folder to wp-content/plugins, or install the ZIP, and activate it.
+2. Open Tools > Tracking Journal. The first check is scheduled a few seconds after activation and runs with the next page view; "Check now" runs one at once.
 3. Under Settings, add the pages that load different tags, for example a checkout or a landing page.
+
+= How to use =
+
+1. Go to Tools > Tracking Journal. By default the home page and the latest post are checked. Under "Settings" at the bottom of the screen, enter up to ten pages of this site in "Pages to check", one address or path per line, and click "Save settings". A changed page list is checked right away.
+2. Optional: tick the email checkbox in the same form. The email goes to the administration email address from Settings > General when a check finds a change on a checked page.
+3. Click "Check now". The pages are loaded without cookies, and the screen reloads with the result. The first check is the baseline that later checks compare with.
+4. "Tags now" lists the tags of each checked page with their IDs, how each tag is included, and the Google consent mode defaults. "Tags per page" shows each tag per page as "Active", "Waiting" (waits for consent or a loader script) or "More than once".
+5. "Journal" lists every check with the plugin, theme and WordPress changes since the previous check and the tracking changes. Search it, filter it by kind of change, use "Only entries with changes", "Copy as text" for one entry or "Export as CSV" for all of them. "Delete journal" removes the entries after a confirmation.
 
 == Frequently Asked Questions ==
 
 = Why does the check add a query argument to the address? =
 
-The argument trcj-check passes page caches, so the check sees what WordPress renders after an update and not a page
-cached before it. WordPress ignores the argument.
+The argument trcj-check makes the address unique, so page caches that store pages by their full address serve a fresh
+page and the check sees what WordPress renders after an update. Caches that ignore query arguments may still serve a
+cached copy. WordPress ignores the argument.
+
+= Do the checks show up in my statistics? =
+
+The checks are real page requests that the server sends to its own pages, with the user agent of WordPress and the
+argument trcj-check, and without cookies. Statistics tools in the browser do not see them, because no script runs.
+Statistics that count requests on the server can count them; filter by the argument trcj-check if needed.
+
+= The checks do not run. What can I do? =
+
+Scheduled checks run through WP-Cron. If WP-Cron is switched off with DISABLE_WP_CRON, a system cron job has to call
+wp-cron.php. Some hosts block requests from the site to itself; the journal then shows the error of the home page.
+"Check now" shows the result at once.
 
 = A tag from my Tag Manager container is missing. Why? =
 
@@ -73,7 +95,7 @@ directly is recorded.
 
 = What does uninstalling remove? =
 
-All options, scheduled checks and short-lived screen notices of the plugin. Nothing else is stored.
+All options, scheduled checks and short-lived screen notices of the plugin, on multisite on every site. Nothing else is stored.
 
 == Screenshots ==
 
@@ -81,6 +103,13 @@ All options, scheduled checks and short-lived screen notices of the plugin. Noth
 2. Tools > Tracking Journal: the tags each checked page loads now, how they are included, and the consent mode defaults.
 
 == Changelog ==
+
+= 0.4.0 =
+* Renamed to LW Tracking Change Journal; the slug, text domain and screen address are now lw-tracking-change-journal. The email subject uses the new name.
+* Screen texts describe that scheduled checks run through WP-Cron and how long a check usually takes.
+* The count of pages not loaded uses singular and plural correctly.
+* Uninstalling on multisite removes the data of every site.
+* Readme: new "How to use" section and two new questions.
 
 = 0.3.2 =
 * Settings: the long label of the email checkbox wraps with a hanging indent next to the box.

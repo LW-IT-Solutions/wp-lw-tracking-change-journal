@@ -1,4 +1,4 @@
-/* Tracking Change Journal: CSV export, busy state and progress of the check, page counter, chart with period switch
+/* LW Tracking Change Journal: CSV export, busy state and progress of the check, page counter, chart with period switch
    and tooltips, journal search and filters, copying an entry, and a confirmation dialog before deleting the journal.
    Nothing is requested; without JavaScript every value stays in the HTML. */
 (function () {

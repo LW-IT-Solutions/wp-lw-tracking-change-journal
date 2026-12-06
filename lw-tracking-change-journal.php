@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: Tracking Change Journal
+ * Plugin Name: LW Tracking Change Journal
  * Description: Keeps a journal of the tracking tags and consent mode defaults in your public pages and records what changed after plugin, theme and core updates.
- * Version: 0.3.2
+ * Version: 0.4.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: LW IT Solutions
  * Author URI: https://www.lukaswojcik.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: tracking-change-journal
+ * Text Domain: lw-tracking-change-journal
  *
  * @package TrackingChangeJournal
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 define( 'TRCJ_FILE', __FILE__ );
-define( 'TRCJ_VERSION', '0.3.2' );
+define( 'TRCJ_VERSION', '0.4.0' );
 require_once __DIR__ . '/includes/class-trcj-detector.php';
 require_once __DIR__ . '/includes/class-trcj-journal.php';
 
@@ -70,7 +70,7 @@ function trcj_after_theme_change() {
 
 /** Register the tools screen. */
 function trcj_admin_menu() {
-	add_management_page( __( 'Tracking Change Journal', 'tracking-change-journal' ), __( 'Tracking Journal', 'tracking-change-journal' ), 'manage_options', 'tracking-change-journal', 'trcj_admin_page' );
+	add_management_page( __( 'LW Tracking Change Journal', 'lw-tracking-change-journal' ), __( 'Tracking Journal', 'lw-tracking-change-journal' ), 'manage_options', 'lw-tracking-change-journal', 'trcj_admin_page' );
 }
 
 /**
@@ -79,7 +79,7 @@ function trcj_admin_menu() {
  * @param string $hook Current screen.
  */
 function trcj_admin_assets( $hook ) {
-	if ( 'tools_page_tracking-change-journal' !== $hook ) {
+	if ( 'tools_page_lw-tracking-change-journal' !== $hook ) {
 		return;
 	}
 	wp_enqueue_style( 'trcj-admin', plugins_url( 'assets/admin.css', __FILE__ ), array(), TRCJ_VERSION );
@@ -96,35 +96,35 @@ function trcj_admin_assets( $hook ) {
 			}
 		}
 		if ( ! $entry['components'] && ! $entry['pages'] ) {
-			$rows[] = array( $time, TRCJ_Journal::reason_label( $entry['reason'] ), '', __( 'No change.', 'tracking-change-journal' ) );
+			$rows[] = array( $time, TRCJ_Journal::reason_label( $entry['reason'] ), '', __( 'No change.', 'lw-tracking-change-journal' ) );
 		}
 	}
 	wp_localize_script(
 		'trcj-admin',
 		'TRCJ',
 		array(
-			'head'    => array( __( 'Time', 'tracking-change-journal' ), __( 'Check', 'tracking-change-journal' ), __( 'Page', 'tracking-change-journal' ), __( 'Change', 'tracking-change-journal' ) ),
+			'head'    => array( __( 'Time', 'lw-tracking-change-journal' ), __( 'Check', 'lw-tracking-change-journal' ), __( 'Page', 'lw-tracking-change-journal' ), __( 'Change', 'lw-tracking-change-journal' ) ),
 			'rows'    => $rows,
 			'text'    => array(
-				'checking' => __( 'Checking…', 'tracking-change-journal' ),
+				'checking' => __( 'Checking…', 'lw-tracking-change-journal' ),
 				/* translators: 1: number of pages entered, 2: maximum number of pages. */
-				'lines'    => __( '%1$d of %2$d pages', 'tracking-change-journal' ),
+				'lines'    => __( '%1$d of %2$d pages', 'lw-tracking-change-journal' ),
 				/* translators: 1: number of entries shown, 2: number of entries. */
-				'shown'    => __( 'Showing %1$d of %2$d entries.', 'tracking-change-journal' ),
+				'shown'    => __( 'Showing %1$d of %2$d entries.', 'lw-tracking-change-journal' ),
 				'max'      => TRCJ_Journal::MAX_PAGES,
 				/* translators: %d: seconds. */
-				'elapsed'  => __( '%d s', 'tracking-change-journal' ),
-				'none'     => __( 'No entry matches the filter.', 'tracking-change-journal' ),
+				'elapsed'  => __( '%d s', 'lw-tracking-change-journal' ),
+				'none'     => __( 'No entry matches the filter.', 'lw-tracking-change-journal' ),
 				/* translators: %s: date. */
-				'day'      => __( 'Day: %s', 'tracking-change-journal' ),
-				'copied'   => __( 'Copied', 'tracking-change-journal' ),
-				'copy'     => __( 'Copy as text', 'tracking-change-journal' ),
+				'day'      => __( 'Day: %s', 'lw-tracking-change-journal' ),
+				'copied'   => __( 'Copied', 'lw-tracking-change-journal' ),
+				'copy'     => __( 'Copy as text', 'lw-tracking-change-journal' ),
 			),
 			'dialog'  => array(
-				'title'  => __( 'Delete journal', 'tracking-change-journal' ),
-				'text'   => __( 'Delete all journal entries?', 'tracking-change-journal' ),
-				'ok'     => __( 'Delete journal', 'tracking-change-journal' ),
-				'cancel' => __( 'Cancel', 'tracking-change-journal' ),
+				'title'  => __( 'Delete journal', 'lw-tracking-change-journal' ),
+				'text'   => __( 'Delete all journal entries?', 'lw-tracking-change-journal' ),
+				'ok'     => __( 'Delete journal', 'lw-tracking-change-journal' ),
+				'cancel' => __( 'Cancel', 'lw-tracking-change-journal' ),
 			),
 		)
 	);
@@ -157,39 +157,39 @@ function trcj_admin_page() {
 	$rejected = is_array( $notice ) ? (int) $notice['rejected'] : 0;
 	?>
 	<div class="wrap trcj-wrap">
-		<h1 class="trcj-title"><span class="dashicons dashicons-chart-line" aria-hidden="true"></span> <?php esc_html_e( 'Tracking Change Journal', 'tracking-change-journal' ); ?></h1>
+		<h1 class="trcj-title"><span class="dashicons dashicons-chart-line" aria-hidden="true"></span> <?php esc_html_e( 'LW Tracking Change Journal', 'lw-tracking-change-journal' ); ?></h1>
 		<?php if ( 'check' === $done ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Check finished.', 'tracking-change-journal' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Check finished.', 'lw-tracking-change-journal' ); ?></p></div>
 		<?php elseif ( 'saved' === $done ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'tracking-change-journal' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'lw-tracking-change-journal' ); ?></p></div>
 		<?php elseif ( 'cleared' === $done ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Journal deleted.', 'tracking-change-journal' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Journal deleted.', 'lw-tracking-change-journal' ); ?></p></div>
 		<?php endif; ?>
 		<?php if ( $rejected ) : ?>
 			<div class="notice notice-warning"><p>
 				<?php
 				/* translators: %d: number of lines. */
-				echo esc_html( sprintf( _n( '%d line was skipped: not an address on this site, or more than ten pages.', '%d lines were skipped: not addresses on this site, or more than ten pages.', $rejected, 'tracking-change-journal' ), $rejected ) );
+				echo esc_html( sprintf( _n( '%d line was skipped: not an address on this site, or more than ten pages.', '%d lines were skipped: not addresses on this site, or more than ten pages.', $rejected, 'lw-tracking-change-journal' ), $rejected ) );
 				?>
 			</p></div>
 		<?php endif; ?>
 
-		<p class="trcj-lead"><?php esc_html_e( 'Which tracking tags do your public pages load, and what changed after the last update? The journal loads the pages below the way a first-time visitor without cookies receives them, reads Google Tag Manager containers, Google tags, pixels and analytics scripts with their IDs plus Google consent mode defaults, and compares them with the previous check.', 'tracking-change-journal' ); ?></p>
+		<p class="trcj-lead"><?php esc_html_e( 'Which tracking tags do your public pages load, and what changed after the last update? The journal loads the pages below the way a first-time visitor without cookies receives them, reads Google Tag Manager containers, Google tags, pixels and analytics scripts with their IDs plus Google consent mode defaults, and compares them with the previous check.', 'lw-tracking-change-journal' ); ?></p>
 		<details class="trcj-how">
-			<summary><?php esc_html_e( 'When checks run', 'tracking-change-journal' ); ?></summary>
-			<p><?php esc_html_e( 'A check runs one minute after a plugin, theme or WordPress update, after a plugin is activated, deactivated or deleted, after a theme switch, and once a day. Each entry lists the plugin, theme and core changes since the previous check next to the tracking changes.', 'tracking-change-journal' ); ?></p>
+			<summary><?php esc_html_e( 'When checks run', 'lw-tracking-change-journal' ); ?></summary>
+			<p><?php esc_html_e( 'A check is scheduled through WP-Cron one minute after a plugin, theme or WordPress update, after a plugin is activated, deactivated or deleted, after a theme switch, and once a day. WP-Cron runs with the next page view, so on sites with little traffic a check can start later. Each entry lists the plugin, theme and core changes since the previous check next to the tracking changes.', 'lw-tracking-change-journal' ); ?></p>
 		</details>
 
 		<div class="trcj-card trcj-runbar">
 			<form method="post" action="<?php echo esc_url( $action ); ?>" class="trcj-check-form" id="trcj-check">
 				<input type="hidden" name="action" value="trcj_check">
 				<?php wp_nonce_field( 'trcj_check' ); ?>
-				<button type="submit" class="button button-primary" id="trcj-check-button"><span class="dashicons dashicons-update" aria-hidden="true"></span> <span class="trcj-check-label"><?php esc_html_e( 'Check now', 'tracking-change-journal' ); ?></span></button>
+				<button type="submit" class="button button-primary" id="trcj-check-button"><span class="dashicons dashicons-update" aria-hidden="true"></span> <span class="trcj-check-label"><?php esc_html_e( 'Check now', 'lw-tracking-change-journal' ); ?></span></button>
 				<span class="spinner" id="trcj-spinner"></span>
 			</form>
 			<div class="trcj-running" id="trcj-running" hidden>
 				<div class="trcj-running-head">
-					<strong><?php esc_html_e( 'Loading the pages without cookies and reading their tags', 'tracking-change-journal' ); ?></strong>
+					<strong><?php esc_html_e( 'Loading the pages without cookies and reading their tags', 'lw-tracking-change-journal' ); ?></strong>
 					<span class="trcj-elapsed" id="trcj-elapsed" aria-hidden="true"></span>
 				</div>
 				<div class="trcj-running-bar" aria-hidden="true"><span></span></div>
@@ -198,19 +198,19 @@ function trcj_admin_page() {
 						<li><span class="trcj-running-dot" aria-hidden="true"></span><code><?php echo esc_html( $path ); ?></code></li>
 					<?php endforeach; ?>
 				</ul>
-				<p class="trcj-muted"><?php esc_html_e( 'This can take up to a minute. The page reloads with the result.', 'tracking-change-journal' ); ?></p>
+				<p class="trcj-muted"><?php esc_html_e( 'This usually takes less than a minute. The page reloads with the result.', 'lw-tracking-change-journal' ); ?></p>
 			</div>
 			<ul class="trcj-schedule">
 				<?php if ( $state['time'] ) : ?>
 					<li title="<?php echo esc_attr( trcj_time( $state['time'] ) ); ?>"><span class="dashicons dashicons-clock" aria-hidden="true"></span>
 						<?php
 						/* translators: %s: date and time. */
-						echo esc_html( sprintf( __( 'Last check: %s.', 'tracking-change-journal' ), trcj_time( $state['time'] ) ) );
+						echo esc_html( sprintf( __( 'Last check: %s.', 'lw-tracking-change-journal' ), trcj_time( $state['time'] ) ) );
 						?>
 						<span class="trcj-ago">
 							<?php
 							/* translators: %s: time span such as "2 hours". */
-							echo esc_html( sprintf( __( '(%s ago)', 'tracking-change-journal' ), human_time_diff( $state['time'] ) ) );
+							echo esc_html( sprintf( __( '(%s ago)', 'lw-tracking-change-journal' ), human_time_diff( $state['time'] ) ) );
 							?>
 						</span>
 					</li>
@@ -219,7 +219,7 @@ function trcj_admin_page() {
 					<li><span class="dashicons dashicons-update" aria-hidden="true"></span>
 						<?php
 						/* translators: %s: date and time. */
-						echo esc_html( sprintf( __( 'Check after a change planned for %s.', 'tracking-change-journal' ), trcj_time( $next ) ) );
+						echo esc_html( sprintf( __( 'Check after a change planned for %s.', 'lw-tracking-change-journal' ), trcj_time( $next ) ) );
 						?>
 					</li>
 				<?php endif; ?>
@@ -227,7 +227,7 @@ function trcj_admin_page() {
 					<li><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>
 						<?php
 						/* translators: %s: date and time. */
-						echo esc_html( sprintf( __( 'Next daily check: %s.', 'tracking-change-journal' ), trcj_time( $daily ) ) );
+						echo esc_html( sprintf( __( 'Next daily check: %s.', 'lw-tracking-change-journal' ), trcj_time( $daily ) ) );
 						?>
 					</li>
 				<?php endif; ?>
@@ -237,12 +237,12 @@ function trcj_admin_page() {
 		<?php trcj_overview( $state, $journal ); ?>
 		<?php trcj_matrix( $state ); ?>
 
-		<h2 class="trcj-h"><?php esc_html_e( 'Tags now', 'tracking-change-journal' ); ?></h2>
+		<h2 class="trcj-h"><?php esc_html_e( 'Tags now', 'lw-tracking-change-journal' ); ?></h2>
 		<?php if ( ! $state['pages'] ) : ?>
 			<div class="trcj-empty">
 				<span class="dashicons dashicons-search" aria-hidden="true"></span>
-				<p class="trcj-empty-title"><?php esc_html_e( 'No check yet.', 'tracking-change-journal' ); ?></p>
-				<p><?php esc_html_e( 'Use "Check now" to load the pages and list the tags they contain. The first check is the baseline that later checks compare with.', 'tracking-change-journal' ); ?></p>
+				<p class="trcj-empty-title"><?php esc_html_e( 'No check yet.', 'lw-tracking-change-journal' ); ?></p>
+				<p><?php esc_html_e( 'Use "Check now" to load the pages and list the tags they contain. The first check is the baseline that later checks compare with.', 'lw-tracking-change-journal' ); ?></p>
 			</div>
 		<?php endif; ?>
 		<?php foreach ( TRCJ_Journal::group_pages( $state['pages'] ) as list( $paths, $page ) ) : ?>
@@ -263,31 +263,31 @@ function trcj_admin_page() {
 						echo esc_html(
 							$page['status']
 							/* translators: %d: HTTP status. */
-							? sprintf( __( 'The page answered with HTTP status %d.', 'tracking-change-journal' ), $page['status'] )
+							? sprintf( __( 'The page answered with HTTP status %d.', 'lw-tracking-change-journal' ), $page['status'] )
 							/* translators: %s: error message. */
-							: sprintf( __( 'The page could not be loaded: %s', 'tracking-change-journal' ), $page['error'] )
+							: sprintf( __( 'The page could not be loaded: %s', 'lw-tracking-change-journal' ), $page['error'] )
 						);
 						?>
 					</p>
 				<?php elseif ( ! $page['tags'] ) : ?>
-					<p class="trcj-muted"><?php esc_html_e( 'No known tracking tag found.', 'tracking-change-journal' ); ?></p>
+					<p class="trcj-muted"><?php esc_html_e( 'No known tracking tag found.', 'lw-tracking-change-journal' ); ?></p>
 				<?php else : ?>
 					<div class="trcj-table">
 						<table class="widefat striped">
 							<thead><tr>
-								<th scope="col"><?php esc_html_e( 'Tag', 'tracking-change-journal' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'ID', 'tracking-change-journal' ); ?></th>
-								<th scope="col"><?php esc_html_e( 'How it is included', 'tracking-change-journal' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Tag', 'lw-tracking-change-journal' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'ID', 'lw-tracking-change-journal' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'How it is included', 'lw-tracking-change-journal' ); ?></th>
 							</tr></thead>
 							<tbody>
 							<?php foreach ( $page['tags'] as $t ) : ?>
 								<tr>
-									<td data-label="<?php esc_attr_e( 'Tag', 'tracking-change-journal' ); ?>">
+									<td data-label="<?php esc_attr_e( 'Tag', 'lw-tracking-change-journal' ); ?>">
 										<strong><?php echo esc_html( $t['l'] ); ?></strong>
 										<?php trcj_tag_badge( $t ); ?>
 									</td>
-									<td data-label="<?php esc_attr_e( 'ID', 'tracking-change-journal' ); ?>"><code><?php echo esc_html( $t['i'] ); ?></code></td>
-									<td data-label="<?php esc_attr_e( 'How it is included', 'tracking-change-journal' ); ?>">
+									<td data-label="<?php esc_attr_e( 'ID', 'lw-tracking-change-journal' ); ?>"><code><?php echo esc_html( $t['i'] ); ?></code></td>
+									<td data-label="<?php esc_attr_e( 'How it is included', 'lw-tracking-change-journal' ); ?>">
 										<span class="trcj-chips">
 										<?php foreach ( trcj_tag_notes( $t ) as $note ) : ?>
 											<span class="trcj-chip <?php echo esc_attr( $note[1] ); ?>"><?php echo esc_html( $note[0] ); ?></span>
@@ -302,9 +302,9 @@ function trcj_admin_page() {
 				<?php endif; ?>
 				<?php if ( TRCJ_Journal::ok( $page['status'] ) ) : ?>
 					<div class="trcj-consent">
-						<strong><?php esc_html_e( 'Consent mode defaults:', 'tracking-change-journal' ); ?></strong>
+						<strong><?php esc_html_e( 'Consent mode defaults:', 'lw-tracking-change-journal' ); ?></strong>
 						<?php if ( ! $page['consent'] ) : ?>
-							<span class="trcj-muted"><?php esc_html_e( 'none set in the page', 'tracking-change-journal' ); ?></span>
+							<span class="trcj-muted"><?php esc_html_e( 'none set in the page', 'lw-tracking-change-journal' ); ?></span>
 						<?php endif; ?>
 						<?php foreach ( $page['consent'] as $set ) : ?>
 							<span class="trcj-chips">
@@ -319,36 +319,36 @@ function trcj_admin_page() {
 		<?php endforeach; ?>
 
 		<div class="trcj-journal-head">
-			<h2 class="trcj-h"><?php esc_html_e( 'Journal', 'tracking-change-journal' ); ?></h2>
+			<h2 class="trcj-h"><?php esc_html_e( 'Journal', 'lw-tracking-change-journal' ); ?></h2>
 			<?php if ( $journal ) : ?>
 				<p class="trcj-actions">
-					<button type="button" class="button" id="trcj-only-changed" aria-pressed="false" hidden><span class="dashicons dashicons-filter" aria-hidden="true"></span> <?php esc_html_e( 'Only entries with changes', 'tracking-change-journal' ); ?></button>
-					<button type="button" class="button" id="trcj-csv"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Export as CSV', 'tracking-change-journal' ); ?></button>
+					<button type="button" class="button" id="trcj-only-changed" aria-pressed="false" hidden><span class="dashicons dashicons-filter" aria-hidden="true"></span> <?php esc_html_e( 'Only entries with changes', 'lw-tracking-change-journal' ); ?></button>
+					<button type="button" class="button" id="trcj-csv"><span class="dashicons dashicons-download" aria-hidden="true"></span> <?php esc_html_e( 'Export as CSV', 'lw-tracking-change-journal' ); ?></button>
 				</p>
 			<?php endif; ?>
 		</div>
 		<?php if ( ! $journal ) : ?>
 			<div class="trcj-empty">
 				<span class="dashicons dashicons-book-alt" aria-hidden="true"></span>
-				<p class="trcj-empty-title"><?php esc_html_e( 'No entries yet.', 'tracking-change-journal' ); ?></p>
-				<p><?php esc_html_e( 'Entries appear after checks: after updates, plugin and theme changes, and when a daily check finds a change.', 'tracking-change-journal' ); ?></p>
+				<p class="trcj-empty-title"><?php esc_html_e( 'No entries yet.', 'lw-tracking-change-journal' ); ?></p>
+				<p><?php esc_html_e( 'Entries appear after checks: after updates, plugin and theme changes, and when a daily check finds a change.', 'lw-tracking-change-journal' ); ?></p>
 			</div>
 		<?php else : ?>
 			<div class="trcj-jtools" id="trcj-jtools" hidden>
 				<span class="trcj-search-field">
-					<label for="trcj-search" class="screen-reader-text"><?php esc_html_e( 'Search the journal', 'tracking-change-journal' ); ?></label>
+					<label for="trcj-search" class="screen-reader-text"><?php esc_html_e( 'Search the journal', 'lw-tracking-change-journal' ); ?></label>
 					<span class="dashicons dashicons-search" aria-hidden="true"></span>
-					<input type="search" id="trcj-search" class="regular-text" autocomplete="off" placeholder="<?php esc_attr_e( 'Search the journal: tag, ID, plugin …', 'tracking-change-journal' ); ?>" aria-describedby="trcj-search-key">
-					<kbd id="trcj-search-key" title="<?php esc_attr_e( 'Press / to search', 'tracking-change-journal' ); ?>"><span aria-hidden="true">/</span><span class="screen-reader-text"><?php esc_html_e( 'Press / to search', 'tracking-change-journal' ); ?></span></kbd>
+					<input type="search" id="trcj-search" class="regular-text" autocomplete="off" placeholder="<?php esc_attr_e( 'Search the journal: tag, ID, plugin …', 'lw-tracking-change-journal' ); ?>" aria-describedby="trcj-search-key">
+					<kbd id="trcj-search-key" title="<?php esc_attr_e( 'Press / to search', 'lw-tracking-change-journal' ); ?>"><span aria-hidden="true">/</span><span class="screen-reader-text"><?php esc_html_e( 'Press / to search', 'lw-tracking-change-journal' ); ?></span></kbd>
 				</span>
-				<span class="trcj-kinds" role="group" aria-label="<?php esc_attr_e( 'Kind of change', 'tracking-change-journal' ); ?>">
+				<span class="trcj-kinds" role="group" aria-label="<?php esc_attr_e( 'Kind of change', 'lw-tracking-change-journal' ); ?>">
 					<?php
 					foreach ( array(
-						'added'   => __( 'Added', 'tracking-change-journal' ),
-						'removed' => __( 'Removed', 'tracking-change-journal' ),
-						'consent' => __( 'Consent', 'tracking-change-journal' ),
-						'bad'     => __( 'Problems', 'tracking-change-journal' ),
-						'parts'   => __( 'Plugins and themes', 'tracking-change-journal' ),
+						'added'   => __( 'Added', 'lw-tracking-change-journal' ),
+						'removed' => __( 'Removed', 'lw-tracking-change-journal' ),
+						'consent' => __( 'Consent', 'lw-tracking-change-journal' ),
+						'bad'     => __( 'Problems', 'lw-tracking-change-journal' ),
+						'parts'   => __( 'Plugins and themes', 'lw-tracking-change-journal' ),
 					) as $kind_key => $kind_label ) :
 						?>
 						<button type="button" class="trcj-kind trcj-kind-<?php echo esc_attr( $kind_key ); ?>" data-kind="<?php echo esc_attr( $kind_key ); ?>" aria-pressed="false" hidden><?php echo esc_html( $kind_label ); ?> <span class="trcj-kind-n"></span></button>
@@ -365,10 +365,10 @@ function trcj_admin_page() {
 								<strong><?php echo esc_html( trcj_time( $entry['time'] ) ); ?></strong>
 								<span class="trcj-reason"><?php echo esc_html( TRCJ_Journal::reason_label( $entry['reason'] ) ); ?></span>
 								<?php if ( $entry['changed'] ) : ?>
-									<span class="trcj-flag"><?php esc_html_e( 'Tracking changed', 'tracking-change-journal' ); ?></span>
+									<span class="trcj-flag"><?php esc_html_e( 'Tracking changed', 'lw-tracking-change-journal' ); ?></span>
 								<?php endif; ?>
 							</span>
-							<button type="button" class="button-link trcj-copy" hidden><span class="dashicons dashicons-clipboard" aria-hidden="true"></span><span class="trcj-copy-label"><?php esc_html_e( 'Copy as text', 'tracking-change-journal' ); ?></span></button>
+							<button type="button" class="button-link trcj-copy" hidden><span class="dashicons dashicons-clipboard" aria-hidden="true"></span><span class="trcj-copy-label"><?php esc_html_e( 'Copy as text', 'lw-tracking-change-journal' ); ?></span></button>
 						</div>
 						<?php if ( $entry['components'] ) : ?>
 							<ul class="trcj-components">
@@ -387,22 +387,22 @@ function trcj_admin_page() {
 							</ul>
 						<?php endforeach; ?>
 						<?php if ( ! $entry['changed'] && ! array_filter( $entry['pages'] ) ) : ?>
-							<div class="trcj-muted"><?php esc_html_e( 'No tracking change.', 'tracking-change-journal' ); ?></div>
+							<div class="trcj-muted"><?php esc_html_e( 'No tracking change.', 'lw-tracking-change-journal' ); ?></div>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ol>
 			<?php if ( count( $journal ) > 50 ) : ?>
-				<p class="trcj-muted"><?php esc_html_e( 'The page shows the latest 50 entries; the CSV export contains all of them.', 'tracking-change-journal' ); ?></p>
+				<p class="trcj-muted"><?php esc_html_e( 'The page shows the latest 50 entries; the CSV export contains all of them.', 'lw-tracking-change-journal' ); ?></p>
 			<?php endif; ?>
 		<?php endif; ?>
 
-		<h2 class="trcj-h"><?php esc_html_e( 'Settings', 'tracking-change-journal' ); ?></h2>
+		<h2 class="trcj-h"><?php esc_html_e( 'Settings', 'lw-tracking-change-journal' ); ?></h2>
 		<form method="post" action="<?php echo esc_url( $action ); ?>" class="trcj-card trcj-settings">
 			<input type="hidden" name="action" value="trcj_save">
 			<?php wp_nonce_field( 'trcj_save' ); ?>
 			<p>
-				<label for="trcj-pages"><?php esc_html_e( 'Pages to check, one address or path of this site per line (up to ten). Add the pages that load different tags, for example a checkout or a landing page.', 'tracking-change-journal' ); ?></label><br>
+				<label for="trcj-pages"><?php esc_html_e( 'Pages to check, one address or path of this site per line (up to ten). Add the pages that load different tags, for example a checkout or a landing page.', 'lw-tracking-change-journal' ); ?></label><br>
 				<textarea id="trcj-pages" name="trcj_pages" rows="5" class="large-text code" aria-describedby="trcj-pages-count"><?php echo esc_textarea( implode( "\n", $settings['pages'] ) ); ?></textarea>
 				<span id="trcj-pages-count" class="trcj-counter" aria-live="polite"></span>
 			</p>
@@ -411,31 +411,31 @@ function trcj_admin_page() {
 					<input type="checkbox" name="trcj_email" value="1" <?php checked( $settings['email'] ); ?>>
 					<?php
 					/* translators: %s: email address. */
-					echo esc_html( sprintf( __( 'Send an email to %s when a check finds a change on a checked page: tracking tags, consent defaults, or a page that stops loading or answers with another HTTP status.', 'tracking-change-journal' ), get_option( 'admin_email' ) ) );
+					echo esc_html( sprintf( __( 'Send an email to %s when a check finds a change on a checked page: tracking tags, consent defaults, or a page that stops loading or answers with another HTTP status.', 'lw-tracking-change-journal' ), get_option( 'admin_email' ) ) );
 					?>
 				</label>
 			</p>
-			<?php submit_button( __( 'Save settings', 'tracking-change-journal' ), 'primary', 'submit', false ); ?>
+			<?php submit_button( __( 'Save settings', 'lw-tracking-change-journal' ), 'primary', 'submit', false ); ?>
 		</form>
 
 		<?php if ( $journal ) : ?>
 			<div class="trcj-card trcj-danger">
 				<div>
-					<strong><?php esc_html_e( 'Delete journal', 'tracking-change-journal' ); ?></strong>
-					<p class="trcj-muted"><?php esc_html_e( 'Removes all journal entries. The result of the last check stays, so the next check still compares with it.', 'tracking-change-journal' ); ?></p>
+					<strong><?php esc_html_e( 'Delete journal', 'lw-tracking-change-journal' ); ?></strong>
+					<p class="trcj-muted"><?php esc_html_e( 'Removes all journal entries. The result of the last check stays, so the next check still compares with it.', 'lw-tracking-change-journal' ); ?></p>
 				</div>
 				<form method="post" action="<?php echo esc_url( $action ); ?>" id="trcj-clear">
 					<input type="hidden" name="action" value="trcj_clear">
 					<?php wp_nonce_field( 'trcj_clear' ); ?>
-					<?php submit_button( __( 'Delete journal', 'tracking-change-journal' ), 'delete', 'submit', false ); ?>
+					<?php submit_button( __( 'Delete journal', 'lw-tracking-change-journal' ), 'delete', 'submit', false ); ?>
 				</form>
 			</div>
 		<?php endif; ?>
 
 		<details class="trcj-how trcj-limits">
-			<summary><?php esc_html_e( 'Limits', 'tracking-change-journal' ); ?></summary>
-			<p><?php esc_html_e( 'The check reads the HTML your server delivers. Tags that a Tag Manager container or another script adds later in the browser are not visible; for a container, its ID and how it is loaded are recorded. "Waits for consent or a loader script" means the code is in the page but marked so that it does not run on load, as consent tools and script delay features do.', 'tracking-change-journal' ); ?></p>
-			<p><?php esc_html_e( 'Only tag names, IDs, loader host names, consent defaults, HTTP status codes and plugin, theme and WordPress versions are stored. No page content, cookies or visitor data. The plugin requests pages of this site only and follows redirects only within this site.', 'tracking-change-journal' ); ?></p>
+			<summary><?php esc_html_e( 'Limits', 'lw-tracking-change-journal' ); ?></summary>
+			<p><?php esc_html_e( 'The check reads the HTML your server delivers. Tags that a Tag Manager container or another script adds later in the browser are not visible; for a container, its ID and how it is loaded are recorded. "Waits for consent or a loader script" means the code is in the page but marked so that it does not run on load, as consent tools and script delay features do.', 'lw-tracking-change-journal' ); ?></p>
+			<p><?php esc_html_e( 'Only tag names, IDs, loader host names, consent defaults, HTTP status codes and plugin, theme and WordPress versions are stored. No page content, cookies or visitor data. The plugin requests pages of this site only and follows redirects only within this site.', 'lw-tracking-change-journal' ); ?></p>
 		</details>
 	</div>
 	<?php
@@ -473,12 +473,12 @@ function trcj_overview( $state, $journal ) {
 		array(
 			count( $state['pages'] ),
 			/* translators: %d: number of pages that did not load. */
-			$broken ? sprintf( _n( 'Pages checked, %d not loaded', 'Pages checked, %d not loaded', $broken, 'tracking-change-journal' ), $broken ) : __( 'Pages checked', 'tracking-change-journal' ),
+			$broken ? sprintf( _n( 'Pages checked, %d page not loaded', 'Pages checked, %d pages not loaded', $broken, 'lw-tracking-change-journal' ), $broken ) : __( 'Pages checked', 'lw-tracking-change-journal' ),
 			$broken ? 'bad' : 'ok',
 		),
-		array( count( $tags ), __( 'Tracking tags', 'tracking-change-journal' ), 'info' ),
-		array( count( $held ), __( 'Wait for consent or a loader script', 'tracking-change-journal' ), $held ? 'held' : 'ok' ),
-		array( count( $dups ), __( 'Loaded or configured more than once', 'tracking-change-journal' ), $dups ? 'bad' : 'ok' ),
+		array( count( $tags ), __( 'Tracking tags', 'lw-tracking-change-journal' ), 'info' ),
+		array( count( $held ), __( 'Wait for consent or a loader script', 'lw-tracking-change-journal' ), $held ? 'held' : 'ok' ),
+		array( count( $dups ), __( 'Loaded or configured more than once', 'lw-tracking-change-journal' ), $dups ? 'bad' : 'ok' ),
 	);
 	?>
 	<div class="trcj-overview">
@@ -524,18 +524,18 @@ function trcj_activity_chart( $journal ) {
 	$step    = $width / $days;
 	$bar     = $step - 4;
 	/* translators: 1: number of checks, 2: number of checks with changes. */
-	$summary = sprintf( __( 'Last 30 days: %1$d journal entries, %2$d with tracking changes.', 'tracking-change-journal' ), $total, $changed );
+	$summary = sprintf( __( 'Last 30 days: %1$d journal entries, %2$d with tracking changes.', 'lw-tracking-change-journal' ), $total, $changed );
 	$recent  = array_slice( $bins, -7, 7, true );
 	/* translators: 1: number of checks, 2: number of checks with changes. */
-	$summary7 = sprintf( __( 'Last 7 days: %1$d journal entries, %2$d with tracking changes.', 'tracking-change-journal' ), array_sum( wp_list_pluck( $recent, 0 ) ), array_sum( wp_list_pluck( $recent, 1 ) ) );
+	$summary7 = sprintf( __( 'Last 7 days: %1$d journal entries, %2$d with tracking changes.', 'lw-tracking-change-journal' ), array_sum( wp_list_pluck( $recent, 0 ) ), array_sum( wp_list_pluck( $recent, 1 ) ) );
 	?>
 	<figure class="trcj-card trcj-chart" data-summary30="<?php echo esc_attr( $summary ); ?>" data-summary7="<?php echo esc_attr( $summary7 ); ?>" data-width="<?php echo esc_attr( $width ); ?>" data-step="<?php echo esc_attr( round( $step, 4 ) ); ?>">
 		<figcaption>
-			<strong><?php esc_html_e( 'Journal activity', 'tracking-change-journal' ); ?></strong>
+			<strong><?php esc_html_e( 'Journal activity', 'lw-tracking-change-journal' ); ?></strong>
 			<span class="trcj-muted trcj-chart-summary"><?php echo esc_html( $summary ); ?></span>
-			<span class="trcj-range" role="group" aria-label="<?php esc_attr_e( 'Period', 'tracking-change-journal' ); ?>" hidden>
-				<button type="button" class="trcj-range-button" data-days="7" aria-pressed="false"><?php esc_html_e( '7 days', 'tracking-change-journal' ); ?></button>
-				<button type="button" class="trcj-range-button" data-days="30" aria-pressed="true"><?php esc_html_e( '30 days', 'tracking-change-journal' ); ?></button>
+			<span class="trcj-range" role="group" aria-label="<?php esc_attr_e( 'Period', 'lw-tracking-change-journal' ); ?>" hidden>
+				<button type="button" class="trcj-range-button" data-days="7" aria-pressed="false"><?php esc_html_e( '7 days', 'lw-tracking-change-journal' ); ?></button>
+				<button type="button" class="trcj-range-button" data-days="30" aria-pressed="true"><?php esc_html_e( '30 days', 'lw-tracking-change-journal' ); ?></button>
 			</span>
 		</figcaption>
 		<svg viewBox="0 0 <?php echo esc_attr( $width ); ?> <?php echo esc_attr( $height + 18 ); ?>" role="img" aria-label="<?php echo esc_attr( $summary ); ?>" preserveAspectRatio="none" class="trcj-bars">
@@ -547,7 +547,7 @@ function trcj_activity_chart( $journal ) {
 				$h_all = $n[0] ? max( 4, round( $n[0] / $max * ( $height - 8 ), 2 ) ) : 0;
 				$h_chg = $n[1] ? max( 4, round( $n[1] / $max * ( $height - 8 ), 2 ) ) : 0;
 				/* translators: 1: date, 2: number of journal entries, 3: number of entries with changes. */
-				$label = sprintf( __( '%1$s: %2$d entries, %3$d with changes', 'tracking-change-journal' ), wp_date( get_option( 'date_format' ), strtotime( $day . ' 12:00:00' ) ), $n[0], $n[1] );
+				$label = sprintf( __( '%1$s: %2$d entries, %3$d with changes', 'lw-tracking-change-journal' ), wp_date( get_option( 'date_format' ), strtotime( $day . ' 12:00:00' ) ), $n[0], $n[1] );
 				?>
 				<g class="trcj-day" data-day="<?php echo esc_attr( $day ); ?>" data-label="<?php echo esc_attr( $label ); ?>" data-date="<?php echo esc_attr( wp_date( get_option( 'date_format' ), strtotime( $day . ' 12:00:00' ) ) ); ?>" data-n="<?php echo esc_attr( $n[0] ); ?>">
 					<title><?php echo esc_html( $label ); ?></title>
@@ -567,11 +567,11 @@ function trcj_activity_chart( $journal ) {
 		<div class="trcj-chart-axis" aria-hidden="true">
 			<span data-d30="<?php echo esc_attr( wp_date( 'j M', time() - ( $days - 1 ) * DAY_IN_SECONDS ) ); ?>" data-d7="<?php echo esc_attr( wp_date( 'j M', time() - 6 * DAY_IN_SECONDS ) ); ?>"><?php echo esc_html( wp_date( 'j M', time() - ( $days - 1 ) * DAY_IN_SECONDS ) ); ?></span>
 			<span data-d30="<?php echo esc_attr( wp_date( 'j M', time() - 14 * DAY_IN_SECONDS ) ); ?>" data-d7="<?php echo esc_attr( wp_date( 'j M', time() - 3 * DAY_IN_SECONDS ) ); ?>"><?php echo esc_html( wp_date( 'j M', time() - 14 * DAY_IN_SECONDS ) ); ?></span>
-			<span><?php esc_html_e( 'Today', 'tracking-change-journal' ); ?></span>
+			<span><?php esc_html_e( 'Today', 'lw-tracking-change-journal' ); ?></span>
 		</div>
 		<ul class="trcj-legend" aria-hidden="true">
-			<li><span class="trcj-swatch trcj-swatch-changed"></span><?php esc_html_e( 'With tracking changes', 'tracking-change-journal' ); ?></li>
-			<li><span class="trcj-swatch trcj-swatch-all"></span><?php esc_html_e( 'Without tracking changes', 'tracking-change-journal' ); ?></li>
+			<li><span class="trcj-swatch trcj-swatch-changed"></span><?php esc_html_e( 'With tracking changes', 'lw-tracking-change-journal' ); ?></li>
+			<li><span class="trcj-swatch trcj-swatch-all"></span><?php esc_html_e( 'Without tracking changes', 'lw-tracking-change-journal' ); ?></li>
 		</ul>
 	</figure>
 	<?php
@@ -597,21 +597,21 @@ function trcj_matrix( $state ) {
 		return;
 	}
 	$states = array(
-		'ok'   => array( __( 'Active', 'tracking-change-journal' ), 'yes' ),
-		'held' => array( __( 'Waiting', 'tracking-change-journal' ), 'lock' ),
-		'bad'  => array( __( 'More than once', 'tracking-change-journal' ), 'warning' ),
-		'none' => array( __( 'Not on this page', 'tracking-change-journal' ), 'minus' ),
-		'fail' => array( __( 'Page not loaded', 'tracking-change-journal' ), 'dismiss' ),
+		'ok'   => array( __( 'Active', 'lw-tracking-change-journal' ), 'yes' ),
+		'held' => array( __( 'Waiting', 'lw-tracking-change-journal' ), 'lock' ),
+		'bad'  => array( __( 'More than once', 'lw-tracking-change-journal' ), 'warning' ),
+		'none' => array( __( 'Not on this page', 'lw-tracking-change-journal' ), 'minus' ),
+		'fail' => array( __( 'Page not loaded', 'lw-tracking-change-journal' ), 'dismiss' ),
 	);
 	?>
 	<section class="trcj-card trcj-matrix-card" aria-labelledby="trcj-matrix-title">
-		<h2 class="trcj-matrix-title" id="trcj-matrix-title"><span class="dashicons dashicons-grid-view" aria-hidden="true"></span> <?php esc_html_e( 'Tags per page', 'tracking-change-journal' ); ?></h2>
-		<p class="trcj-muted"><?php esc_html_e( 'A gap in a row shows a page where a tag is missing, for example a checkout without the conversion tag.', 'tracking-change-journal' ); ?></p>
+		<h2 class="trcj-matrix-title" id="trcj-matrix-title"><span class="dashicons dashicons-grid-view" aria-hidden="true"></span> <?php esc_html_e( 'Tags per page', 'lw-tracking-change-journal' ); ?></h2>
+		<p class="trcj-muted"><?php esc_html_e( 'A gap in a row shows a page where a tag is missing, for example a checkout without the conversion tag.', 'lw-tracking-change-journal' ); ?></p>
 		<div class="trcj-matrix-scroll" tabindex="0" role="region" aria-labelledby="trcj-matrix-title">
 			<table class="trcj-matrix">
 				<thead>
 					<tr>
-						<th scope="col" class="trcj-matrix-corner"><?php esc_html_e( 'Tag', 'tracking-change-journal' ); ?></th>
+						<th scope="col" class="trcj-matrix-corner"><?php esc_html_e( 'Tag', 'lw-tracking-change-journal' ); ?></th>
 						<?php foreach ( array_keys( $pages ) as $path ) : ?>
 							<th scope="col" class="trcj-matrix-page" title="<?php echo esc_attr( $path ); ?>"><span><?php echo esc_html( $path ); ?></span></th>
 						<?php endforeach; ?>
@@ -662,14 +662,14 @@ function trcj_matrix( $state ) {
 function trcj_status_badge( $page ) {
 	if ( TRCJ_Journal::ok( $page['status'] ) ) {
 		/* translators: %d: HTTP status. */
-		echo '<span class="trcj-pill trcj-pill-ok"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>' . esc_html( sprintf( __( 'HTTP %d', 'tracking-change-journal' ), $page['status'] ) ) . '</span>';
+		echo '<span class="trcj-pill trcj-pill-ok"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span>' . esc_html( sprintf( __( 'HTTP %d', 'lw-tracking-change-journal' ), $page['status'] ) ) . '</span>';
 		return;
 	}
 	$text = $page['status'] ? sprintf(
 		/* translators: %d: HTTP status. */
-		__( 'HTTP %d', 'tracking-change-journal' ),
+		__( 'HTTP %d', 'lw-tracking-change-journal' ),
 		$page['status']
-	) : __( 'Not loaded', 'tracking-change-journal' );
+	) : __( 'Not loaded', 'lw-tracking-change-journal' );
 	echo '<span class="trcj-pill trcj-pill-bad"><span class="dashicons dashicons-warning" aria-hidden="true"></span>' . esc_html( $text ) . '</span>';
 }
 
@@ -680,11 +680,11 @@ function trcj_status_badge( $page ) {
  */
 function trcj_tag_badge( $t ) {
 	if ( TRCJ_Detector::duplicate( $t ) ) {
-		echo '<span class="trcj-pill trcj-pill-bad">' . esc_html__( 'More than once', 'tracking-change-journal' ) . '</span>';
+		echo '<span class="trcj-pill trcj-pill-bad">' . esc_html__( 'More than once', 'lw-tracking-change-journal' ) . '</span>';
 	} elseif ( TRCJ_Detector::active( $t ) ) {
-		echo '<span class="trcj-pill trcj-pill-ok">' . esc_html__( 'Active', 'tracking-change-journal' ) . '</span>';
+		echo '<span class="trcj-pill trcj-pill-ok">' . esc_html__( 'Active', 'lw-tracking-change-journal' ) . '</span>';
 	} else {
-		echo '<span class="trcj-pill trcj-pill-held">' . esc_html__( 'Waiting', 'tracking-change-journal' ) . '</span>';
+		echo '<span class="trcj-pill trcj-pill-held">' . esc_html__( 'Waiting', 'lw-tracking-change-journal' ) . '</span>';
 	}
 }
 
@@ -777,27 +777,27 @@ function trcj_tag_notes( $t ) {
 	$notes = array();
 	if ( $t['a'] ) {
 		/* translators: %d: number of times. */
-		$notes[] = array( sprintf( _n( 'loaded %d time', 'loaded %d times', $t['a'], 'tracking-change-journal' ), $t['a'] ), $t['a'] > 1 ? 'trcj-bad' : '' );
+		$notes[] = array( sprintf( _n( 'loaded %d time', 'loaded %d times', $t['a'], 'lw-tracking-change-journal' ), $t['a'] ), $t['a'] > 1 ? 'trcj-bad' : '' );
 	}
 	if ( $t['c'] ) {
 		/* translators: %d: number of times. */
-		$notes[] = array( sprintf( _n( 'configured %d time', 'configured %d times', $t['c'], 'tracking-change-journal' ), $t['c'] ), $t['c'] > 1 ? 'trcj-bad' : '' );
+		$notes[] = array( sprintf( _n( 'configured %d time', 'configured %d times', $t['c'], 'lw-tracking-change-journal' ), $t['c'] ), $t['c'] > 1 ? 'trcj-bad' : '' );
 	}
 	if ( $t['n'] ) {
-		$notes[] = array( __( 'noscript fallback', 'tracking-change-journal' ), '' );
+		$notes[] = array( __( 'noscript fallback', 'lw-tracking-change-journal' ), '' );
 	}
 	if ( ! empty( $t['p'] ) ) {
-		$notes[] = array( __( 'preloaded', 'tracking-change-journal' ), '' );
+		$notes[] = array( __( 'preloaded', 'lw-tracking-change-journal' ), '' );
 	}
 	if ( $t['h'] ) {
-		$notes[] = array( __( 'waits for consent or a loader script', 'tracking-change-journal' ), 'trcj-held' );
+		$notes[] = array( __( 'waits for consent or a loader script', 'lw-tracking-change-journal' ), 'trcj-held' );
 	}
 	if ( $t['s'] ) {
 		/* translators: %s: host names. */
-		$notes[] = array( sprintf( __( 'from %s', 'tracking-change-journal' ), implode( ', ', $t['s'] ) ), 'trcj-muted' );
+		$notes[] = array( sprintf( __( 'from %s', 'lw-tracking-change-journal' ), implode( ', ', $t['s'] ) ), 'trcj-muted' );
 	}
 	if ( TRCJ_Detector::duplicate( $t ) ) {
-		$notes[] = array( __( 'More than once on this page: hits may be counted twice.', 'tracking-change-journal' ), 'trcj-bad' );
+		$notes[] = array( __( 'More than once on this page: hits may be counted twice.', 'lw-tracking-change-journal' ), 'trcj-bad' );
 	}
 	return $notes;
 }
@@ -805,7 +805,7 @@ function trcj_tag_notes( $t ) {
 /** Stop unless the user is an administrator. Nonces never substitute for permissions. */
 function trcj_require_admin() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Administrator permission required.', 'tracking-change-journal' ), 403 );
+		wp_die( esc_html__( 'Administrator permission required.', 'lw-tracking-change-journal' ), 403 );
 	}
 }
 
@@ -824,7 +824,7 @@ function trcj_back( $done, $rejected = 0 ) {
 		),
 		MINUTE_IN_SECONDS
 	);
-	wp_safe_redirect( admin_url( 'tools.php?page=tracking-change-journal' ) );
+	wp_safe_redirect( admin_url( 'tools.php?page=lw-tracking-change-journal' ) );
 	exit;
 }
 
